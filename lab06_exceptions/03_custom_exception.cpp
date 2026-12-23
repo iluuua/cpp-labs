@@ -1,10 +1,9 @@
-// Лаба 6, задание 3: то же самое, но со своим классом исключения
-// и перечислением кодов ошибок.
-
 #include <ctime>
 #include <exception>
 #include <iostream>
 #include "console.h"
+
+using namespace std;
 
 enum class BirthYearError {
     Negative,
@@ -12,7 +11,7 @@ enum class BirthYearError {
     NotBornYet
 };
 
-class BirthYearException : public std::exception {
+class BirthYearException : public exception {
 public:
     explicit BirthYearException(BirthYearError code) : code(code) {}
 
@@ -20,8 +19,7 @@ public:
         return code;
     }
 
-    // noexcept на месте старого throw() из лекции: внутри what()
-    // новое исключение бросать нельзя.
+    // noexcept означает, что исключение не должно выйти из what().
     const char* what() const noexcept override {
         switch (code) {
         case BirthYearError::Negative:
@@ -39,8 +37,8 @@ private:
 };
 
 int currentYear() {
-    std::time_t now = std::time(nullptr);
-    return std::localtime(&now)->tm_year + 1900;
+    time_t now = time(nullptr);
+    return localtime(&now)->tm_year + 1900;
 }
 
 void checkBirthYear(int year) {
@@ -58,18 +56,18 @@ void checkBirthYear(int year) {
 int main() {
     setupConsole();
 
-    std::cout << "Введите год своего рождения: ";
+    cout << "Введите год своего рождения: ";
     int year = 0;
-    if (!(std::cin >> year)) {
-        std::cout << "Это не число\n";
+    if (!(cin >> year)) {
+        cout << "Это не число\n";
         return 1;
     }
 
     try {
         checkBirthYear(year);
-        std::cout << "Спасибо!\n";
+        cout << "Спасибо!\n";
     } catch (const BirthYearException& error) {
-        std::cout << error.what() << "\n";
+        cout << error.what() << "\n";
     }
 
     return 0;

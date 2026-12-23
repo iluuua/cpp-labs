@@ -1,11 +1,9 @@
-// Лаба 2, задание 3: двумерные массивы, ссылки, функции, область видимости.
-
 #include <iostream>
 #include <string>
 #include "console.h"
 
-// Сумма чисел от 1 до n. Для нуля и отрицательных чисел возвращает 0.
-// Если вызвать без аргумента, n будет равно 1 и функция вернёт 1.
+using namespace std;
+
 int sumUpTo(int n = 1) {
     if (n <= 0) {
         return 0;
@@ -17,8 +15,7 @@ int sumUpTo(int n = 1) {
     return sum;
 }
 
-// Первые два параметра передаются копией, последние два по ссылке:
-// в них функция и записывает результат.
+// Через ссылки записываем оба результата в переменные из main.
 void sumAndProduct(int a, int b, int& sum, int& product) {
     sum = a + b;
     product = a * b;
@@ -37,7 +34,7 @@ int main() {
             total += matrix[row][col];
         }
     }
-    std::cout << "Сумма всех элементов: " << total << "\n";
+    cout << "Сумма всех элементов: " << total << "\n";
 
     int columnSums[COLS] = {};  // пустые скобки заполняют массив нулями
     for (int col = 0; col < COLS; col++) {
@@ -45,36 +42,36 @@ int main() {
             columnSums[col] += matrix[row][col];
         }
     }
-    std::cout << "Суммы по столбцам: ";
+    cout << "Суммы по столбцам: ";
     for (int value : columnSums) {
-        std::cout << value << " ";
+        cout << value << " ";
     }
-    std::cout << "\n";
+    cout << "\n";
 
-    // Обе ссылки это просто другие имена той же переменной.
+    // Изменение firstRef видно и через secondRef, обе ссылки ведут к price.
     float price = 20.84f;
     float& firstRef = price;
     float& secondRef = price;
     firstRef = 99.5f;
-    std::cout << "price = " << price << ", secondRef = " << secondRef << "\n";
+    cout << "price = " << price << ", secondRef = " << secondRef << "\n";
 
-    std::cout << "sumUpTo(5) = " << sumUpTo(5) << "\n";
-    std::cout << "sumUpTo(-3) = " << sumUpTo(-3) << "\n";
-    std::cout << "sumUpTo() = " << sumUpTo() << "\n";
+    cout << "sumUpTo(5) = " << sumUpTo(5) << "\n";
+    cout << "sumUpTo(-3) = " << sumUpTo(-3) << "\n";
+    cout << "sumUpTo() = " << sumUpTo() << "\n";
 
     int sum = 0;
     int product = 0;
     sumAndProduct(4, 6, sum, product);
-    std::cout << "После sumAndProduct(4, 6): sum = " << sum << ", product = " << product << "\n";
+    cout << "После sumAndProduct(4, 6): sum = " << sum << ", product = " << product << "\n";
 
-    std::string greeting = "Привет";
-    std::cout << greeting << "\n";
+    string greeting = "Привет";
+    cout << greeting << "\n";
     for (int i = 0; i < 3; i++) {
-        std::cout << greeting << "\n";
+        cout << greeting << "\n";
         int insideLoop = 42;
-        std::cout << insideLoop << "\n";
+        cout << insideLoop << "\n";
     }
-    // std::cout << insideLoop;  // ошибка компиляции: insideLoop существует только внутри цикла
+    // cout << insideLoop;  // ошибка компиляции: insideLoop существует только внутри цикла
 
     return 0;
 }

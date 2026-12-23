@@ -2,17 +2,19 @@
 
 #include <iostream>
 
-Weapon::Weapon(const std::string& name, float damage, float weight)
+using namespace std;
+
+Weapon::Weapon(const string& name, float damage, float weight)
     : name(name), damage(damage), weight(weight) {}
 
 Weapon::Weapon() : Weapon("Палка", 5, 1) {}
 
 Weapon::~Weapon() {
-    std::cout << "Оружие «" << name << "» (урон " << damage << ", вес " << weight
-              << ") удаляется\n";
+    cout << "Оружие «" << name << "» (урон " << damage << ", вес " << weight
+         << ") удаляется\n";
 }
 
-std::string Weapon::getName() const {
+string Weapon::getName() const {
     return name;
 }
 

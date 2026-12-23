@@ -3,8 +3,6 @@
 #include <string>
 #include "WeaponType.h"
 
-// Базовый класс оружия. Он абстрактный: у attack() нет реализации,
-// поэтому создать можно только наследника.
 class Weapon {
 public:
     Weapon(const std::string& name, float damage, float weight, WeaponType type);
@@ -12,7 +10,7 @@ public:
     virtual ~Weapon() = default;
 
     std::string getName() const;
-    // Виртуальный, потому что у магического оружия урон считается иначе.
+    // При вызове через Weapon& урон зависит от вида оружия.
     virtual float getDamage() const;
     float getWeight() const;
     WeaponType getType() const;
@@ -25,8 +23,7 @@ public:
 
     virtual void attack() = 0;
 
-    // Сравниваем по урону. Берём его только через getDamage(), чтобы у
-    // магического оружия учитывался и дополнительный урон.
+    // Сравниваем полный урон с учётом магии.
     bool operator>(const Weapon& other) const;
     bool operator<(const Weapon& other) const;
 

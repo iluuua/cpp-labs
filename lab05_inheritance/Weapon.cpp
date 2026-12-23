@@ -1,11 +1,13 @@
 #include "Weapon.h"
 
-Weapon::Weapon(const std::string& name, float damage, float weight, WeaponType type)
+using namespace std;
+
+Weapon::Weapon(const string& name, float damage, float weight, WeaponType type)
     : name(name), damage(damage), weight(weight), type(type) {}
 
 Weapon::Weapon() : Weapon("Палка", 5, 1, WeaponType::ONEHANDED) {}
 
-std::string Weapon::getName() const {
+string Weapon::getName() const {
     return name;
 }
 

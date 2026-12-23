@@ -15,8 +15,7 @@ public:
     // Отрицательный урон не принимаем, вместо него ставим 0.
     void setDamage(float newDamage);
 
-    // По условию: true, если допустимый вес меньше веса оружия,
-    // то есть поднять его не получится.
+    // Вернёт true, если оружие тяжелее, чем может поднять персонаж.
     bool isTooHeavy(float maxWeight) const;
 
     float totalWeight(const Weapon& other) const;

@@ -1,7 +1,4 @@
-// Лаба 7, задание 3: длина окружности и заметки в текстовом файле.
-
-// Без этого define в Visual Studio не будет константы M_PI.
-// Он должен стоять до всех #include.
+// В Visual Studio этот макрос нужен для M_PI.
 #define _USE_MATH_DEFINES
 
 #include <cmath>
@@ -12,53 +9,54 @@
 #include <string>
 #include "console.h"
 
+using namespace std;
+
 int main() {
     setupConsole();
 
-    std::cout << "Введите радиус окружности: ";
+    cout << "Введите радиус окружности: ";
     double radius = 0;
-    if (!(std::cin >> radius)) {
-        std::cout << "Это не число\n";
+    if (!(cin >> radius)) {
+        cout << "Это не число\n";
         return 1;
     }
-    // После >> в потоке остался перевод строки. Убираем его,
-    // иначе первый getline ниже сразу прочитает пустую строку.
-    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    // Пропускаем остаток строки с радиусом перед первым getline.
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
     double length = 2 * M_PI * radius;
-    std::cout << "Длина окружности: " << length << "\n";
+    cout << "Длина окружности: " << length << "\n";
 
-    double rounded = std::round(length * 1000) / 1000;
-    std::cout << "Округлено до трёх знаков: " << std::fixed << std::setprecision(3)
-              << rounded << "\n";
+    double rounded = round(length * 1000) / 1000;
+    cout << "Округлено до трёх знаков: " << fixed << setprecision(3)
+         << rounded << "\n";
 
-    const std::string fileName = "notes.txt";
-    std::cout << "\nКаждая строка дописывается в " << fileName
-              << ". Команды: read (показать файл), erase (очистить), exit (выйти).\n";
+    const string fileName = "notes.txt";
+    cout << "\nКаждая строка дописывается в " << fileName
+         << ". Команды: read (показать файл), erase (очистить), exit (выйти).\n";
 
     while (true) {
-        std::cout << "> ";
-        std::string line;
-        if (!std::getline(std::cin, line) || line == "exit") {
+        cout << "> ";
+        string line;
+        if (!getline(cin, line) || line == "exit") {
             break;
         }
 
         if (line == "read") {
-            std::ifstream file(fileName);
-            std::string fileLine;
+            ifstream file(fileName);
+            string fileLine;
             bool empty = true;
-            while (std::getline(file, fileLine)) {
-                std::cout << fileLine << "\n";
+            while (getline(file, fileLine)) {
+                cout << fileLine << "\n";
                 empty = false;
             }
             if (empty) {
-                std::cout << "(файл пуст)\n";
+                cout << "(файл пуст)\n";
             }
         } else if (line == "erase") {
-            std::ofstream file(fileName, std::ios::trunc);  // trunc стирает старое содержимое
-            std::cout << "Файл очищен\n";
+            ofstream file(fileName, ios::trunc);  // trunc стирает старое содержимое
+            cout << "Файл очищен\n";
         } else {
-            std::ofstream file(fileName, std::ios::app);  // app дописывает в конец
+            ofstream file(fileName, ios::app);  // app дописывает в конец
             file << line << "\n";
         }
     }

@@ -2,7 +2,9 @@
 
 #include <iostream>
 
-DisposableWeapon::DisposableWeapon(const std::string& name, float damage, float weight,
+using namespace std;
+
+DisposableWeapon::DisposableWeapon(const string& name, float damage, float weight,
                                    WeaponType type)
     : Weapon(name, damage, weight, type) {}
 
@@ -12,9 +14,9 @@ bool DisposableWeapon::isUsed() const {
 
 void DisposableWeapon::attack() {
     if (used) {
-        std::cout << "Оружие уже было использовано\n";
+        cout << "Оружие уже было использовано\n";
         return;
     }
-    std::cout << "Атакуем одноразовым оружием\n";
+    cout << "Атакуем одноразовым оружием\n";
     used = true;
 }

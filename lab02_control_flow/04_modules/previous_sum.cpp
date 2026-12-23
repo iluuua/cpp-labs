@@ -2,14 +2,12 @@
 
 #include <iostream>
 
-using std::cout;
-using std::endl;
+using namespace std;
 
 namespace sums {
 
 void printWithPrevious(int number) {
-    // static инициализируется один раз, при первом вызове,
-    // и сохраняет значение между вызовами функции.
+    // Между вызовами помним последнее переданное число, а не сумму.
     static int previous = 0;
     cout << number << " + " << previous << " = " << number + previous << endl;
     previous = number;

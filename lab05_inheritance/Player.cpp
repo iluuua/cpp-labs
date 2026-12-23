@@ -2,6 +2,8 @@
 
 #include <iostream>
 
+using namespace std;
+
 void Player::print() const {
-    std::cout << "Игрок #" << id << ", логин: " << login << ", пароль: " << password << "\n";
+    cout << "Игрок #" << id << ", логин: " << login << ", пароль: " << password << "\n";
 }

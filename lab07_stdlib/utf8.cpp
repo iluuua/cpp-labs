@@ -1,7 +1,9 @@
 #include "utf8.h"
 
-std::wstring fromUtf8(const std::string& text) {
-    std::wstring result;
+using namespace std;
+
+wstring fromUtf8(const string& text) {
+    wstring result;
     size_t i = 0;
     while (i < text.size()) {
         unsigned char lead = static_cast<unsigned char>(text[i]);
@@ -45,8 +47,8 @@ std::wstring fromUtf8(const std::string& text) {
     return result;
 }
 
-std::string toUtf8(const std::wstring& text) {
-    std::string result;
+string toUtf8(const wstring& text) {
+    string result;
     for (wchar_t symbol : text) {
         char32_t code = static_cast<char32_t>(symbol);
         if (code < 0x80) {

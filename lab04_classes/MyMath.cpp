@@ -1,6 +1,6 @@
 #include "MyMath.h"
 
-// Статическое поле одно на весь класс, его нужно определить в одном .cpp.
+// У четырёх арифметических операций один общий счётчик.
 int MyMath::callCount = 0;
 
 double MyMath::add(double a, double b) {

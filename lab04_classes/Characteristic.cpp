@@ -3,6 +3,6 @@
 Characteristic::Characteristic(float strength) : strength(strength) {}
 
 float Characteristic::getDamage(const Weapon& weapon) const {
-    // weapon.damage закрытое поле, но Characteristic объявлен другом Weapon.
+    // В Weapon есть friend class Characteristic, поэтому здесь доступно поле damage.
     return strength + weapon.damage;
 }

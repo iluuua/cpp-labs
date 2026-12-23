@@ -2,7 +2,9 @@
 
 #include <iostream>
 
-MagicWeapon::MagicWeapon(const std::string& name, float damage, float weight,
+using namespace std;
+
+MagicWeapon::MagicWeapon(const string& name, float damage, float weight,
                          WeaponType type, float extraDamage)
     : Weapon(name, damage, weight, type), extraDamage(extraDamage) {}
 
@@ -18,5 +20,5 @@ float MagicWeapon::getDamage() const {
 }
 
 void MagicWeapon::attack() {
-    std::cout << "Атакуем магическим оружием\n";
+    cout << "Атакуем магическим оружием\n";
 }
